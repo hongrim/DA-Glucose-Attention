@@ -1,14 +1,13 @@
 # Dual-analyte DA/Glucose EIS + dual-attention model: reproducibility package
 
-**Status (2026-12-03): full REAL preprocessed dataset incorporated, derived from user-provided DA/Glucose EIS workbooks.** The package contains 832 sample pairs, 104 matched channel identifiers, 265 input features (244 spectral and 21 one-hot), plus 61 measurement frequencies in the 1–1000 Hz preprocessing window. Data preprocessing and split manifests were verified. **TensorFlow training was not executed in this environment (TensorFlow unavailable); performance metrics and agreement with manuscript numbers remain unverified.** Do not state that manuscript metrics were reproduced until a full fresh run has been completed. The repository is not uploaded to a public hosting service by this package.
+**Status: full REAL preprocessed dataset incorporated, derived from user-provided DA/Glucose EIS workbooks.** The package contains 832 sample pairs, 104 matched channel identifiers, 265 input features (244 spectral and 21 one-hot), plus 61 measurement frequencies in the 1–1000 Hz preprocessing window. Data preprocessing and split manifests were verified. **TensorFlow training was not executed in this environment (TensorFlow unavailable); performance metrics and agreement with manuscript numbers remain unverified.** Do not state that manuscript metrics were reproduced until a full fresh run has been completed. The repository is not uploaded to a public hosting service by this package.
 ## What is here
 
-- `src/dataset.py`: reads paired Excel sheets `Z`/`phase` and exports a complete unscaled feature matrix (DA impedance, DA phase, Glucose impedance, Glucose phase), concentrations, channel IDs, channel-role and batch-group one-hot covariates; includes baseline subtraction.
-- `src/model.py`: the supplied TensorFlow dual-branch single-head self-attention network.
-- `src/train.py`: leakage-controlled split-specific scaling, training, test inference, saved model/scalers and split manifest. Supports random samples or channel-disjoint groups.
-- `src/evaluate.py`: independent re-computation of RMSE/R² from saved predictions.
+- `dataset.py`: reads paired Excel sheets `Z`/`phase` and exports a complete unscaled feature matrix (DA impedance, DA phase, Glucose impedance, Glucose phase), concentrations, channel IDs, channel-role and batch-group one-hot covariates; includes baseline subtraction.
+- `model.py`: the supplied TensorFlow dual-branch single-head self-attention network.
+- `train.py`: leakage-controlled split-specific scaling, training, test inference, saved model/scalers and split manifest. Supports random samples or channel-disjoint groups.
+- `evaluate.py`: independent re-computation of RMSE/R² from saved predictions.
 - `original_scripts/`: copies of the original analysis files, **including the source-specific parameters and Windows paths**, retained for auditability and protocol comparison. These are not plug-and-play without editing their path constants.
-- `docs/METHOD_DIFFERENCES.md`: important differences between original analyses and the cleaned runner.
 
 ## Setup
 
